@@ -30,7 +30,7 @@ jobs:
 
       - name: Build debug APK
         working-directory: FootballScreenReader
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon -Pandroid.useAndroidX=true assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
