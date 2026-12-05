@@ -1,29 +1,37 @@
 name: Build Football Predictor APK
+
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
-      - 'FootballScreenReader_AutoAPK.zip'
+      - 'FootballScreenReader_AutoAPK*.zip'
       - '.github/workflows/build-apk.yml'
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+
+      - name: Check Android SDK
+        run: test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Extract project
-        run: unzip -q FootballScreenReader_AutoAPK.zip
+        run: unzip -q 'FootballScreenReader_AutoAPK(2).zip'
+
       - name: Build debug APK
         working-directory: FootballScreenReader
         run: gradle --no-daemon assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: FootballPredictorPRO-APK
