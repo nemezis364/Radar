@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with:
+        with:unzip
           distribution: temurin
           java-version: '17'
 
@@ -26,7 +26,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -q 'FootballScreenReader_AutoAPK(2).zip'
+        run: unzip -q 'FootballScreenReader_AutoAPK_v22.zip'
 
       - name: Build debug APK
         working-directory: FootballScreenReader
