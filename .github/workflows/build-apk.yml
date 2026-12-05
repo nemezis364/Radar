@@ -14,12 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with:unzip
+        with:
           distribution: temurin
           java-version: '17'
-
-      - name: Check Android SDK
-        run: test -f "$ANDROID_HOME/platforms/android-35/android.jar"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
