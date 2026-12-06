@@ -23,7 +23,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -q 'FootballScreenReader_AutoAPK_v25.zip'
+        run: unzip -q 'FootballScreenReader_AutoAPK_v28.zip'
 
       - name: Build debug APK
         working-directory: FootballScreenReader
